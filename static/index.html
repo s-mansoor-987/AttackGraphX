@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AttackGraphX - Cybersecurity Dashboard</title>
+<!-- CSS -->
+<link href="/static/style.css" rel="stylesheet"/>
+<link rel="icon" href="/static/favicon.ico"/>
+</head>
+<body>
+<section class="auth-layout" id="auth"><aside class="hero"><div class="brand"><img class="brand-symbol" src="/static/brand-icon.png" alt=""/> AttackGraphX</div><div class="hero-copy"><span class="eyebrow">NETWORK SECURITY INTELLIGENCE</span><h1>See the risk.<br/><em>Secure the path.</em></h1><p>Discover network exposures, visualize potential attack paths and prioritize your defenses in one workspace.</p><img class="brand-poster" src="/static/brand-logo.png" alt="AttackGraphX official logo"/></div><small>ATTACKGRAPHX / ACADEMIC SECURITY PLATFORM</small></aside><main class="auth-main"><div class="auth-card"><span class="eyebrow">YOUR SECURITY WORKSPACE</span><form id="login"><h2>Welcome back</h2><p>Sign in to continue your assessment.</p><label>Username<input autocomplete="username" id="username" placeholder="Enter username" required=""/></label><label>Password<input autocomplete="current-password" id="password" placeholder="Enter password" required="" type="password"/></label><label class="check"><input data-toggle="password" type="checkbox"/> Show password</label><button class="primary wide">Sign in →</button><p class="switch">New to AttackGraphX? <button class="link" id="register" type="button">Create account</button></p></form><form hidden="" id="signup"><h2>Create your account</h2><p>Start your own security workspace.</p><label>Username<input autocomplete="username" id="newuser" maxlength="40" minlength="3" pattern="[A-Za-z0-9]+" placeholder="Letters and numbers only" required=""/></label><label>Password<input autocomplete="new-password" id="newpass" maxlength="128" minlength="12" placeholder="At least 12 characters" required="" type="password"/></label><div id="passwordRules" class="password-rules">12–128 characters · uppercase · lowercase · number · symbol · no username</div><label>Confirm password<input autocomplete="new-password" id="confirm" placeholder="Repeat password" required="" type="password"/></label><label class="check"><input data-toggle="newpass,confirm" type="checkbox"/> Show passwords</label><button class="primary wide">Create account →</button><p class="switch">Already registered? <button class="link" id="backlogin" type="button">Sign in</button></p></form><p id="authmessage" role="status"></p></div></main></section><div class="app" hidden="" id="workspace">
+<!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+<aside class="sidebar">
+<div class="logo">
+<div class="logo-icon"><img class="brand-symbol" src="/static/brand-icon.png" alt=""/></div>
+<div class="logo-text">
+                AttackGraph<span>X</span>
+</div>
+</div>
+<div class="menu-title">
+            ANALYTICS &amp; INTELLIGENCE
+        </div>
+<div class="menu">
+<button class="active" data-page="dashboard">
+<span class="menu-icon">▦</span>
+
+                Dashboard
+
+            </button>
+<button data-page="threat">
+<span class="menu-icon">◈</span>
+
+                Threat Intelligence
+
+            </button>
+</div>
+<div class="menu-title">
+            SECURITY OPERATIONS
+        </div>
+<div class="menu">
+<button data-page="scan">
+<span class="menu-icon">⌁</span>
+
+                Network Discovery
+
+            </button>
+<button data-page="hosts">
+<span class="menu-icon">▱</span>
+
+                Host Identification
+
+            </button>
+<button data-page="vulnerability">
+<span class="menu-icon">◇</span>
+
+                Vulnerability Management
+
+                <span class="badge" id="count">0</span>
+</button>
+<button data-page="graph">
+<span class="menu-icon">♧</span>
+
+                Attack Graph
+
+            </button>
+<button data-page="risk">
+<span class="menu-icon">◉</span>
+
+                Risk Assessment
+
+            </button>
+<button data-page="reports">
+<span class="menu-icon">▤</span>
+
+                Reports
+
+            </button>
+</div>
+<div class="menu-title">ACCOUNT</div><div class="menu"><button data-page="profile">◉ My Profile</button></div><div class="sidebar-bottom"><div class="admin"><span id="identity"></span><button class="primary-btn" id="logout">Sign out</button></div></div>
+</aside>
+<!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+<main class="main">
+<!-- TOP BAR -->
+<header class="topbar">
+<div class="topbar-title" id="topTitle">
+
+                Dashboard
+
+            </div>
+<div class="topbar-right"><span id="mode">No assessment</span><div class="avatar">AG</div></div>
+</header>
+<!-- =================================================
+             CONTENT
+        ================================================== -->
+<div class="content"><p id="message" role="status"></p>
+<!-- =================================================
+                 DASHBOARD
+            ================================================== -->
+<section class="page active" id="dashboard">
+<h1 class="page-title">Risk &amp; Security Overview</h1>
+<p class="page-subtitle">
+
+                    AttackGraphX cybersecurity posture
+                    and attack-path analysis
+
+                </p>
+<!-- METRIC CARDS -->
+
+<!-- DASHBOARD LOWER AREA -->
+
+<div class="cards"><div class="card"><div class="metric-title">Systems assessed</div><div class="metric-value blue" id="nHosts">—</div></div><div class="card"><div class="metric-title">High findings</div><div class="metric-value red" id="nHigh">—</div></div><div class="card"><div class="metric-title">Risk score / 10</div><div class="metric-value orange" id="nRisk">—</div></div><div class="card"><div class="metric-title">Potential paths</div><div class="metric-value green" id="nPaths">—</div></div></div><div class="dashboard-grid"><div class="card"><div class="panel-title">System Risk Overview</div><table class="table"><thead><tr><th>Host</th><th>Risk</th><th>Findings</th></tr></thead><tbody id="overviewRows"></tbody></table></div><div class="card"><div class="panel-title">Severity distribution</div><div id="severity"></div><p class="muted">Heuristic exposure scores, not verified CVSS.</p></div></div></section>
+<!-- =================================================
+                 NETWORK DISCOVERY
+            ================================================== -->
+<section class="page" id="scan">
+<h1 class="page-title">
+
+                    Network Discovery
+
+                </h1>
+<p class="page-subtitle">
+
+                    Discover assets in an authorized
+                    laboratory network.
+
+                </p>
+
+<!-- DISCOVERY FLOW -->
+
+<div class="card scan-container"><div class="panel-title">Start assessment</div><p>Demo uses synthetic data. Live scanning supports authorized private IPv4 lab targets.</p><div class="target-form"><label>Target IP or domain<input id="target" placeholder="192.168.1.10 or lab.local" value="127.0.0.1"/></label><label class="check"><input type="checkbox" id="authorized"/> I have permission to scan this target.</label><button class="primary-btn" id="local">Scan target</button> <button class="primary-btn" id="demo">Run demo</button></div><div class="scan-status" id="scanStatus">Ready to start.</div></div></section>
+<!-- =================================================
+                 HOST IDENTIFICATION
+            ================================================== -->
+<section class="page" id="hosts">
+<h1 class="page-title">
+
+                    Host Identification
+
+                </h1>
+<p class="page-subtitle">Discovered hosts and open ports.</p>
+
+<div class="card table-card"><table class="table"><thead><tr><th>IP address</th><th>Open ports</th><th>OS / service version</th></tr></thead><tbody id="hostRows"></tbody></table></div></section>
+<!-- =================================================
+                 VULNERABILITY ASSESSMENT
+            ================================================== -->
+<section class="page" id="vulnerability">
+<h1 class="page-title">
+
+                    Vulnerability Assessment
+
+                </h1>
+<p class="page-subtitle">Potential exposures based on open-port rules.</p>
+
+
+<div class="cards"><div class="card"><div class="metric-title">Total findings</div><div class="metric-value blue" id="vTotal">—</div></div><div class="card"><div class="metric-title">Critical</div><div class="metric-value red" id="vCritical">—</div></div><div class="card"><div class="metric-title">High</div><div class="metric-value orange" id="vHigh">—</div></div><div class="card"><div class="metric-title">Medium</div><div class="metric-value green" id="vMedium">—</div></div></div><div class="card table-card"><table class="table"><thead><tr><th>Host</th><th>Port</th><th>Finding</th><th>Risk / 10</th><th>Severity</th><th>CVE</th></tr></thead><tbody id="findingRows"></tbody></table></div></section>
+<!-- =================================================
+                 ATTACK GRAPH
+            ================================================== -->
+<section class="page" id="graph">
+<h1 class="page-title">
+
+                    Attack Graph Generation
+
+                </h1>
+<p class="page-subtitle">
+
+                    Visualization of potential relationships
+                    between assets, vulnerabilities and attack paths.
+
+                </p>
+
+<div class="graph-container"><svg aria-label="Potential exposure graph" id="networkGraph" role="img" viewbox="0 0 800 320"></svg></div><div class="card"><div class="panel-title">Potential attack paths</div><div id="paths"></div></div></section>
+<!-- =================================================
+                 RISK ASSESSMENT
+            ================================================== -->
+<section class="page" id="risk">
+<h1 class="page-title">
+
+                    Risk Assessment
+
+                </h1>
+<p class="page-subtitle">
+
+                    Initial risk prioritization based on
+                    vulnerability and attack-path context.
+
+                </p>
+
+<!-- AI RECOMMENDATIONS -->
+
+<div class="risk-grid"><div class="card"><div class="panel-title">Highest risk</div><div class="metric-value orange" id="riskValue">—</div></div><div class="card"><div class="panel-title">Assessment basis</div>Open-port exposure rules; not verified exploitation.</div></div><div class="card recommendation-card"><div class="panel-title">Remediation recommendations</div><div id="recommendations"></div></div></section>
+<!-- =================================================
+                 REPORTS
+            ================================================== -->
+<section class="page" id="reports">
+<h1 class="page-title">
+
+                    Security Reports
+
+                </h1>
+<p class="page-subtitle">
+
+                    AttackGraphX assessment results
+                    and reporting.
+
+                </p>
+
+<div class="card"><div class="panel-title">Assessment history and PDF reports</div><div id="history"></div></div></section>
+<!-- =================================================
+                 THREAT INTELLIGENCE
+            ================================================== -->
+<section class="page" id="threat">
+<h1 class="page-title">
+
+                    Threat Intelligence
+
+                </h1>
+<p class="page-subtitle">
+
+                    Vulnerability and threat context
+                    used by AttackGraphX.
+
+                </p>
+
+<div class="card"><div class="panel-title">Observed exposure indicators</div><div id="threatRows"></div><p class="muted">Local assessment context only; no live threat intelligence feed.</p></div></section>
+<section class="page" id="profile"><h1 class="page-title">My Profile</h1><p class="page-subtitle">Manage your personal information and account identity.</p><div class="card profile-banner"><div class="profile-avatar" id="profileAvatar">AG</div><div><h2 id="profileName">Your account</h2><p class="muted">AttackGraphX workspace member</p></div></div><div class="card"><div class="panel-title">Personal information</div><form id="profileForm"><div class="profile-grid"><label>Username<input id="profileUsername" readonly/></label><label>First name<input id="pf_first_name" type="text" maxlength="150"/></label><label>Middle name<input id="pf_middle_name" type="text" maxlength="150"/></label><label>Last name<input id="pf_last_name" type="text" maxlength="150"/></label><label>Age<input id="pf_age" type="number" min="1" max="120"/></label><label>Email<input id="pf_email" type="email" maxlength="150"/></label><label>Organization<input id="pf_organization" type="text" maxlength="150"/></label><label>Role / designation<input id="pf_role" type="text" maxlength="150"/></label></div><button class="primary-btn">Save changes</button><p id="profileStatus" role="status"></p></form></div></section></div>
+</main>
+</div>
+<!-- JAVASCRIPT -->
+<script src="/static/app.js"></script>
+</body>
+</html>
