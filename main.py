@@ -318,26 +318,77 @@ def analyze(hosts, mode, cve_findings=None):
         g.add_edge(sid, cid)
         g.add_edge(cid, ip)
 
-    # Generate hypothetical attack paths
+        # Generate and prioritize hypothetical attack paths
     paths = []
 
     for h in hosts:
         for path in nx.all_simple_paths(
             g, "entry", h["ip"], cutoff=4
         ):
+            cve_scores = []
+            exposure_scores = []
+
+            for node in path:
+                data = g.nodes[node]
+
+                if data.get("kind") == "vulnerability":
+                    score = data.get("score")
+
+                    if isinstance(score, (int, float)):
+                        cve_scores.append(score)
+
+                if data.get("kind") == "service":
+                    for finding in findings:
+                        service_id = (
+                            f'{finding["host"]}:{finding["port"]}'
+                        )
+
+                        if service_id == node:
+                            exposure_scores.append(
+                                finding["score"]
+                            )
+
             has_cve = any(
                 g.nodes[node].get("kind") == "vulnerability"
                 for node in path
             )
 
+            cvss_score = max(cve_scores, default=None)
+            exposure_score = max(exposure_scores, default=0)
+
+            risk_score = max(
+                exposure_score,
+                cvss_score or 0
+            )
+
+            severity = (
+                "Critical" if risk_score >= 9 else
+                "High" if risk_score >= 7 else
+                "Medium" if risk_score >= 4 else
+                "Low" if risk_score > 0 else
+                "Unrated"
+            )
+
             paths.append({
                 "nodes": path,
+                "risk_score": risk_score,
+                "cvss_score": cvss_score,
+                "exposure_score": exposure_score,
+                "severity": severity,
                 "description": (
                     "Potential CVE-associated exposure route"
                     if has_cve else
                     "Hypothetical exposure route, not verified exploitation"
                 )
             })
+
+    paths.sort(
+        key=lambda p: p["risk_score"],
+        reverse=True
+    )
+
+    for index, path in enumerate(paths, start=1):
+        path["rank"] = index
 
     return {
         "mode": mode,
@@ -357,7 +408,6 @@ def analyze(hosts, mode, cve_findings=None):
             default=0
         )
     }
-
 @app.post('/api/scan')
 def scan(a: Scan, r: Request):
     name = user(r)

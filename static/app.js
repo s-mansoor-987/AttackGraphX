@@ -48,6 +48,23 @@ function graph(d) {
     const nodes = d.nodes || [];
     const edges = d.edges || [];
     const findings = d.cve_findings || [];
+    const rankedPaths = (d.paths || [])
+    .filter(p => Number.isFinite(p.risk_score))
+    .sort((a, b) => b.risk_score - a.risk_score);
+
+const highestRiskPath = rankedPaths[0];
+
+const highlightedEdges = new Set();
+
+if (highestRiskPath && highestRiskPath.risk_score > 0) {
+    const pathNodes = highestRiskPath.nodes || [];
+
+    for (let i = 0; i < pathNodes.length - 1; i++) {
+        highlightedEdges.add(
+            JSON.stringify([pathNodes[i], pathNodes[i + 1]])
+        );
+    }
+}
 
     function el(tag, attrs, text, parent = svg) {
         const e = document.createElementNS(ns, tag);
@@ -201,36 +218,38 @@ function graph(d) {
         }[kind] || kind.toUpperCase());
     }
 
-    // Draw attack path connections
-
-    for (const e of edges) {
-        if (!pos[e.source] || !pos[e.target]) {
-            console.warn("Missing graph position:", e);
-            continue;
-        }
-
-        const [x, y] = pos[e.source];
-        const [a, b] = pos[e.target];
-
-        const direction = a >= x ? 1 : -1;
-
-        const startX = x + 85 * direction;
-        const endX = a - 85 * direction;
-        const midX = (startX + endX) / 2;
-
-        el("path", {
-            d: `M ${startX} ${y}
-                C ${midX} ${y},
-                  ${midX} ${b},
-                  ${endX} ${b}`,
-            fill: "none",
-            stroke: "#64748b",
-            "stroke-width": 1.5,
-            opacity: 0.65,
-            "marker-end": "url(#attackArrow)"
-        });
+   // Draw attack path connections
+for (const e of edges) {
+    if (!pos[e.source] || !pos[e.target]) {
+        console.warn("Missing graph position:", e);
+        continue;
     }
 
+    const [x, y] = pos[e.source];
+    const [a, b] = pos[e.target];
+
+    const isHighestRisk = highlightedEdges.has(
+        JSON.stringify([e.source, e.target])
+    );
+
+    const direction = a >= x ? 1 : -1;
+
+    const startX = x + 85 * direction;
+    const endX = a - 85 * direction;
+    const midX = (startX + endX) / 2;
+
+    el("path", {
+        d: `M ${startX} ${y}
+            C ${midX} ${y},
+              ${midX} ${b},
+              ${endX} ${b}`,
+        fill: "none",
+        stroke: isHighestRisk ? "#ef4444" : "#64748b",
+        "stroke-width": isHighestRisk ? 3.5 : 1.5,
+        opacity: isHighestRisk ? 1 : 0.45,
+        "marker-end": "url(#attackArrow)"
+    });
+}
     // Draw graph nodes
 
     for (const n of nodes) {
