@@ -12,3 +12,8 @@ venv/
 .vscode/
 *.log
 Reports/
+*.db*
+*.sqlite*
+*.env
+.coverage
+htmlcov/

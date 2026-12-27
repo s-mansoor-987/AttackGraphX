@@ -179,7 +179,7 @@
               <div class="metric-value red" id="nHigh">—</div>
             </div>
             <div class="card">
-              <div class="metric-title">Risk score / 10</div>
+              <div class="metric-title">Exposure score / 10</div>
               <div class="metric-value orange" id="nRisk">—</div>
             </div>
             <div class="card">
@@ -194,8 +194,9 @@
                 <thead>
                   <tr>
                     <th>Host</th>
-                    <th>Risk</th>
-                    <th>Findings</th>
+                    <th>Exposure</th>
+                    <th>Max CVSS</th>
+                    <th>Exposure findings</th>
                   </tr>
                 </thead>
                 <tbody id="overviewRows"></tbody>
@@ -225,10 +226,10 @@
             <div class="panel-title">Start assessment</div>
             <p>
               Demo uses synthetic data. Live scanning supports authorized
-              private IPv4 lab targets.
+              private IPv4 lab targets. Enter one to three explicit addresses; no public targets or ranges.
             </p>
             <div class="target-form">
-              <label>Target IP or domain<input id="target" placeholder="192.168.1.10 or lab.local"
+              <label>Authorized IPs or local domains (up to 3, comma-separated)<input id="target" maxlength="760" placeholder="192.168.1.10 or lab.local"
                   value="127.0.0.1" /></label><label class="check"><input type="checkbox" id="authorized" /> I have
                 permission
                 to scan this target.</label><button class="primary-btn" id="local">Scan target</button>
@@ -250,7 +251,7 @@
                 <tr>
                   <th>IP address</th>
                   <th>Open ports</th>
-                  <th>OS / service version</th>
+                  <th>Observation status</th>
                 </tr>
               </thead>
               <tbody id="hostRows"></tbody>
@@ -304,7 +305,7 @@
           <div class="card">
             <h2>Highest Retrieved CVSS Score</h2>
             <h1 id="cveRiskValue">Not assessed</h1>
-            <p>Based on retrieved NVD CVE matches.</p>
+            <p>Based on potential CVE matches; demo uses illustrative records.</p>
           </div>
 
           <!-- Detected Services -->
@@ -313,11 +314,13 @@
             <table class="table">
               <thead>
                 <tr>
+                  <th>Host</th>
                   <th>Port</th>
                   <th>Protocol</th>
                   <th>Service</th>
                   <th>Product</th>
                   <th>Version</th>
+                  <th>Version source</th>
                   <th>CPE</th>
                 </tr>
               </thead>
@@ -327,16 +330,18 @@
 
           <!-- NVD CVE Findings -->
           <div class="card table-card">
-            <h2>NVD Vulnerability Intelligence</h2>
-            <p>Potential CVE matches requiring manual verification.</p>
+            <h2>CVE Vulnerability Intelligence</h2>
+            <p>Potential CVE matches requiring manual verification. Demo records are illustrative; live mode uses NVD.</p>
             <table class="table">
               <thead>
                 <tr>
                   <th>CVE ID</th>
+                  <th>Asset</th>
                   <th>Product</th>
                   <th>Version</th>
                   <th>CVSS Score</th>
                   <th>Severity</th>
+                  <th>KEV context</th>
                   <th>Status</th>
                   <th>Recommendation</th>
                 </tr>
@@ -351,6 +356,7 @@
             <table class="table">
               <thead>
                 <tr>
+                  <th>Asset</th>
                   <th>Product / CPE</th>
                   <th>Lookup Status</th>
                   <th>Total CVEs</th>
@@ -371,12 +377,16 @@
             vulnerabilities and attack paths.
           </p>
 
-          <div class="graph-container">
-            <svg aria-label="Potential exposure graph" id="networkGraph" role="img" viewbox="0 0 800 320"></svg>
+          <div class="card graph-tools">
+            <div class="graph-legend"><span><i style="background:#a65c2d"></i>Assessment origin</span><span><i style="background:#6545a8"></i>Service</span><span><i style="background:#225f9e"></i>Host</span><span><i style="background:#dc2626"></i>Critical CVE</span><span><i style="background:#f97316"></i>High CVE</span><span><i style="background:#ca8a04"></i>Medium CVE</span><span><i style="background:#16a34a"></i>Low CVE</span><span><i style="background:#64748b"></i>Unknown / none</span><span><i class="route-key"></i>Selected route</span></div>
+            <div class="graph-controls"><button id="zoomIn" type="button" aria-label="Zoom in">＋</button><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="resetGraph" type="button">Reset view</button><button id="highestPath" type="button">Highest-ranked path</button><button id="allPaths" type="button">Clear highlight</button></div>
+            <p class="muted">Drag the graph to pan, use the zoom controls, or choose a ranked path below. Graph edges are hypothetical exposure relationships, not verified exploitation.</p>
+            <p id="selectedPath" role="status">No assessment loaded.</p>
           </div>
+          <div class="graph-container"><svg aria-label="Potential exposure graph" id="networkGraph" role="img" viewBox="0 0 800 320"></svg></div>
           <div class="card">
             <div class="panel-title">Potential attack paths</div>
-            <div id="paths"></div>
+            <div class="table-card ranked-table"><table class="table"><thead><tr><th>Rank</th><th>Hypothetical route</th><th>Exposure</th><th>CVSS</th><th>Priority score</th><th>Selection</th></tr></thead><tbody id="paths"></tbody></table></div>
           </div>
         </section>
         <!-- =================================================
@@ -398,7 +408,7 @@
         </div>
 
         <div class="card">
-            <div class="panel-title">Highest NVD CVSS Score</div>
+            <div class="panel-title">Highest CVSS Score</div>
             <div class="metric-value orange" id="riskCvss">—</div>
         </div>
 
@@ -408,13 +418,13 @@
         </div>
 
         <div class="card">
-            <div class="panel-title">CVE Severity Classification</div>
+            <div class="panel-title">Highest CVSS Score Band</div>
             <div class="metric-value" id="cveRiskLevel">—</div>
         </div>
 
         <div class="card" style="grid-column: 1 / -1;">
             <div class="panel-title">Assessment Basis</div>
-            Open-port exposure rules and potential NVD CVE matches.
+            Open-port exposure heuristics and potential CVE matches. Priority is the maximum of these scores; it is not a probability of compromise.
             Manual verification required.
         </div>
 
@@ -456,7 +466,10 @@
         <div class="panel-title">
             Prioritized Remediation Recommendations
         </div>
+        <p class="muted">Evidence-linked, explainable expert-system guidance. Review all proposed actions before applying them.</p>
+        <div id="coverageSummary" class="coverage-summary"></div>
         <div id="recommendations"></div>
+        <div class="ai-panel"><button id="aiSummary" type="button">Generate optional local AI summary</button><p class="muted">Requires an explicitly configured local Ollama model. No targets or profile data are sent to the model.</p><div id="aiResult" role="status"></div></div>
     </div>
 
 </section>
@@ -485,9 +498,9 @@
 
           <div class="card">
             <div class="panel-title">Observed exposure indicators</div>
-            <div id="threatRows"></div>
+            <div id="threatStatus"></div><div id="threatRows"></div>
             <p class="muted">
-              Local assessment context only; no live threat intelligence feed.
+              CISA Known Exploited Vulnerabilities context when available; demo records are illustrative. An absent catalog match is not proof of safety.
             </p>
           </div>
         </section>
@@ -520,6 +533,15 @@
               <p id="profileStatus" role="status"></p>
             </form>
           </div>
+          <div class="card">
+            <div class="panel-title">Account security</div>
+            <form id="passwordForm"><div class="profile-grid">
+              <label>Current password<input id="currentPassword" type="password" autocomplete="current-password" required maxlength="128"></label>
+              <label>New password<input id="changePassword" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+              <label>Confirm new password<input id="confirmPassword" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+            </div><p>Use at least 12 characters, uppercase, lowercase, number and symbol. Do not include your username.</p><button class="primary-btn">Change password</button><div id="passwordStatus" role="status"></div></form>
+          </div>
+          <div class="card"><div class="panel-title">Recent account activity</div><div id="activityRows"></div></div>
         </section>
       </div>
     </main>

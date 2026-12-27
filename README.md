@@ -1,223 +1,138 @@
+<p align="center"><img src="static/brand-logo.png" width="580" alt="AttackGraphX logo"></p>
 
-<p align="center">
-  <img src="static/brand-logo.png" width="800" alt="AttackGraphX Logo">
-</p>
+# AttackGraphX — Academic Release 1.0
 
-<h1 align="center">AttackGraphX</h1>
+**See the Risk. Secure the Path.**
 
-<p align="center">
-  <b>See the Risk. Secure the Path.</b>
-</p>
+AttackGraphX is an academic defensive-security platform for authorized lab network exposure assessment. It discovers observable TCP services, associates potential vulnerabilities with version-specific software identifiers, visualizes hypothetical exposure paths, and prioritizes remediation. It does not exploit hosts or establish actual compromise.
 
-<p align="center">
-  Network Vulnerability Assessment & Attack-Path Analysis
-</p>
+University: KLH University, Hyderabad · B.Tech CSE (Cyber Security & Blockchain).
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white">
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white">
-  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white">
-  <img src="https://img.shields.io/badge/Cybersecurity-8B5CF6?style=for-the-badge">
-</p>
+## What's included
 
----
+- Original branded login, secure registration, profile page, dashboard and navigation.
+- Case-insensitive unique usernames, scrypt password hashing, session expiration, password change, account audit history, rate limits and same-origin request protection.
+- Offline synthetic demo with 3 hosts, 7 services, 4 exposure findings, 2 illustrative CVE matches and 9 hypothetical routes.
+- Authorized single- or multi-host private IPv4 assessment (up to 3 explicit IPs or local hostnames); Nmap TCP service discovery.
+- Version-specific NVD enrichment, bounded lookups, explicit missing/partial/unavailable evidence states, CVSS severity and CISA KEV context.
+- Interactive graph with severity legend, selected red arrows, ranked route table, keyboard-accessible controls, zoom and drag-to-pan.
+- Separate exposure heuristics and CVSS score, per-host summary, coverage accounting and explainable remediation prioritization.
+- Optional local Ollama AI summary (no target addresses or profile data sent to the model); not required for normal use.
+- Owner-isolated assessment history, branded paginated PDF with selected route diagram, and JSON export.
+- Offline regression tests and GitHub Actions workflow.
 
-## 📌 Project Overview
-
-AttackGraphX is an integrated cybersecurity platform designed to identify network exposures, assess potential vulnerabilities, visualize hypothetical attack paths, and prioritize security risks.
-
-The platform combines network discovery, vulnerability assessment, attack graph generation, risk analysis, and remediation recommendations within a unified security dashboard.
-
-## 🎯 Project Objectives
-
-- Identify network hosts and exposed services.
-- Assess potential security vulnerabilities.
-- Generate network attack graphs.
-- Analyze hypothetical attack paths.
-- Calculate and prioritize security risks.
-- Provide remediation recommendations.
-- Generate downloadable security assessment reports.
-
-## 🚀 Key Features
-
-- Secure user registration and login
-- Unique username validation
-- Strong password requirements
-- Password hashing
-- Personal profile management
-- IP address and domain-based target scanning
-- Nmap integration
-- Network discovery
-- Host and service identification
-- Vulnerability assessment
-- Attack graph visualization
-- Attack-path analysis
-- Risk assessment
-- Security recommendations
-- Interactive security dashboard
-- Demo assessment mode
-- Assessment history
-- PDF report generation
-
-## 🛠️ Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Python | Backend programming |
-| FastAPI | REST API development |
-| HTML | Frontend structure |
-| CSS | Frontend design |
-| JavaScript | Frontend functionality |
-| SQLite | Database management |
-| Nmap | Network discovery |
-| NetworkX | Attack graph analysis |
-| ReportLab | PDF report generation |
-| Git & GitHub | Version control |
-
-## 🏗️ System Architecture
+## Architecture
 
 ```mermaid
 flowchart TD
-    A[User Registration and Login] --> B[Security Dashboard]
-    B --> C{Assessment Mode}
-    C --> D[Demo Assessment]
-    C --> E[Authorized Target Scanning]
-    E --> F[Network Discovery]
-    D --> G[Host Identification]
-    F --> G
-    G --> H[Vulnerability Assessment]
-    H --> I[Attack Graph Generation]
-    I --> J[Attack Path Analysis]
-    J --> K[Risk Assessment]
-    K --> L[Security Recommendations]
-    L --> M[PDF Report Generation]
+    A[Registration / login] --> B[FastAPI authenticated dashboard]
+    B --> C{Assessment mode}
+    C -->|Demo| D[Local synthetic fixture]
+    C -->|Authorized private lab| E[Nmap service discovery]
+    E --> F[Service and version evidence]
+    D --> F
+    F --> G[Exposure rules and NVD potential matches]
+    G --> H[CISA KEV context]
+    H --> I[Evidence-linked graph and ranked routes]
+    I --> J[Risk and coverage assessment]
+    J --> K[Expert-system remediation]
+    K --> L[Dashboard / PDF / JSON]
+    K --> M[Optional local AI summary]
+    L --> N[(SQLite assessment history)]
 ```
 
-## 📂 Project Structure
+## File structure
 
 ```text
 AttackGraphX/
-├── static/
-│   ├── index.html
-│   ├── style.css
-│   ├── app.js
-│   ├── brand-logo.png
-│   ├── brand-icon.png
-│   └── favicon.ico
-├── main.py
-├── requirements.txt
-├── test_app.py
-├── setup.bat
-├── .gitignore
-└── README.md
+  main.py                 FastAPI routes, auth, scanning and persistence
+  vulnerability_engine.py  NVD CPE/CVE enrichment and CVSS parsing
+  analysis_engine.py      Graph generation, route ranking and risk coverage
+  intelligence.py         CISA KEV context and remediation expert system
+  local_ai.py             Optional loopback-only Ollama summary
+  reports.py              Branded ReportLab PDFs
+  static/                 HTML, CSS, JavaScript, original logo and icon
+  test_app.py             Offline API/security/analysis regression tests
+  tests/                  Frontend smoke test
+  docs/                   Release notes, sample report, validation guide
+  setup.bat               First-run Windows setup
+  start.bat               Subsequent Windows startup
+  requirements.txt
+  .github/workflows/tests.yml
+  .gitignore
 ```
 
-## 📸 Application Screenshots
+Technologies: Python 3.11+, FastAPI, SQLite, Nmap, NetworkX (optional graph consistency checks), HTML, CSS, JavaScript, HTTPX, ReportLab.
 
-Screenshots of the application will be added here.
+## Install on Windows
 
-## ⚙️ Installation and Setup
+1. Install Python 3.11 or later (include the Python launcher).
+2. Extract the ZIP and open the AttackGraphX folder in VS Code.
+3. Double-click `setup.bat`, or run these commands in PowerShell:
 
-### Prerequisites
-
-- Python 3.11 or later
-- Git
-- Nmap for live target scanning
-- Visual Studio Code (optional)
-
-### Clone the repository
-
-```bash
-git clone https://github.com/s-mansoor-987/AttackGraphX.git
-cd AttackGraphX
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-### Install dependencies
+Open **http://127.0.0.1:8000**. Create your own account. On subsequent runs, double-click `start.bat`. Stop with Ctrl+C. No default account, database, credentials or API keys are included. The SQLite database is created automatically in the project folder. If replacing an older version, stop its server and back up its project and data.db first; the existing table schema is retained, but back up before migrating.
 
-```bash
-python -m pip install -r requirements.txt
+For macOS/Linux, use `python3 -m venv .venv` and `.venv/bin/python -m pip install -r requirements.txt`, then `.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000`.
+
+## Demonstration
+
+1. Sign in. Select Network Discovery → Run demo.
+2. View Dashboard, Hosts, Vulnerability Assessment and Threat Intelligence.
+3. Open Attack Graph: select a ranked route, zoom/reset and drag to pan.
+4. Open Risk Assessment and review coverage and remediation.
+5. Open Security Reports → Download PDF or Export JSON.
+6. Open My Profile → update details or change password.
+
+Demo uses a fixed illustrative dataset with no network requests or Nmap dependency. Its CVEs and scores are fixtures, not a current NVD/KEV response. No exploitation occurs.
+
+## Authorized live assessment
+
+Install Nmap and confirm it is on PATH (`nmap --version`). Use only a lab machine you own or have written permission to assess. Select one to three explicitly authorized private IPv4 IPs or local hostnames, comma-separated. Public addresses, IPv6, URLs and ranges are rejected. Nmap checks selected TCP ports and service fingerprinting; no open ports does not prove host reachability or safety. A scan can take several minutes. Do not expose the application to the internet.
+
+CVE data is retrieved from NVD when a supported version-specific CPE and version evidence exist; at most five distinct CPEs and first 20 results per CPE are queried per assessment. Partial and unavailable results are reported; an empty result is not proof of safety. CISA KEV context is retrieved only for observed potential CVE matches. Production feed/network access may be unavailable.
+
+Optional PowerShell environment variables (set before starting the server):
+
+```powershell
+$env:ATTACKGRAPHX_ALLOWED_NETWORKS = "127.0.0.1/32,192.168.100.0/24"
+$env:ATTACKGRAPHX_OFFLINE = "1" # disables live NVD/KEV lookups; omit for live feeds
+# $env:NVD_API_KEY = "your-own-key"  # optional; never commit it
+# $env:ATTACKGRAPHX_ENABLE_KEV = "0" # disable KEV feed
 ```
 
-### Start the application
+Use an allowlist matching your real approved lab, not the example network. If no allowlist is configured, private/loopback checks still apply. For local HTTP, keep the app bound to loopback. HTTPS deployments require proper reverse-proxy configuration, secure cookies and independent hardening; not provided as a production service.
 
-```bash
-python -m uvicorn main:app --reload
+## Risk algorithm and interpretation
+
+Exposure score = maximum matched open-port rule score (0 indicates no rule matched, not safety). CVSS score = maximum valid potential CVE score, or unknown when there are no scored matches. Route priority = maximum of its exposure and CVSS values. Rank descending; stable tie-break by node IDs. Severity bands are numeric heuristics, not probabilities. Known-exploited context raises remediation priority without altering NVD base scores. P1 = KEV or score ≥9, P2 ≥7, P3 ≥4, Review otherwise. Each recommendation includes a reason, action and validation step.
+
+Each graph route links the assessment origin, an observed service, optionally a potential CVE, and its host. Graph supports multiple explicitly assessed assets but does **not** fabricate host-to-host reachability, privilege escalation or lateral exploit paths. Independent network topology and verified preconditions would be required for that extension.
+
+## Optional AI summary
+
+The normal expert-system recommendations are always available; an LLM is not required. To enable the optional local summary, install Ollama separately, start its local service and install a model supported by your machine. Set `$env:ATTACKGRAPHX_OLLAMA_MODEL = "your-installed-model-name"` before starting the app. Click Generate optional local AI summary on Risk Assessment. The model receives only priority counts and a generic defensive prompt. Its output is labeled unverified; review it before use. The endpoint is disabled by default and does not send credentials or targets to an external AI API.
+
+## Tests and release
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest -v test_app
+# Optional pytest equivalent:
+.\.venv\Scripts\python.exe -m pytest -v
+# Optional frontend smoke test requires Node.js:
+node --check static/app.js
+node tests/frontend-smoke.cjs
 ```
 
-### Open the application
+Tests use a temporary isolated database and offline fixtures, not a live external target. See [validation](docs/VALIDATION.md), [release notes](docs/RELEASE_NOTES.md) and the [sample synthetic report](docs/Sample_Demo_Report.pdf).
 
-Visit:
+## Security and limitations
 
-http://127.0.0.1:8000
+Academic prototype; not a penetration-testing exploit engine, production-grade vulnerability scanner or automatic patching system. Port rules do not establish vulnerabilities. CPE matches, CVSS, KEV status and AI recommendations require analyst validation. Real Nmap lab smoke testing, real feed validation, live local model testing and production hardening must be performed in the user's environment. No scan authorization can be verified automatically; the operator is responsible.
 
-## 🧪 Demo Mode
-
-1. Create a user account.
-2. Log in to the application.
-3. Navigate to Network Discovery.
-4. Select the demo assessment option.
-5. Explore the generated hosts, vulnerabilities, attack graphs, and risk scores.
-6. Generate a PDF security report.
-
-Demo mode uses synthetic network data and does not require Nmap.
-
-## 🌐 Live Target Assessment
-
-1. Install Nmap.
-2. Open the Network Discovery page.
-3. Enter an authorized private IP address or local domain name.
-4. Confirm that you have permission to scan the target.
-5. Start the assessment.
-6. Review the security findings and recommendations.
-
-## 🔐 Security Features
-
-- Password hashing
-- Strong password validation
-- Case-insensitive unique usernames
-- Authenticated application access
-- Target input validation
-- Authorized scanning confirmation
-- Local database storage
-- Exclusion of sensitive database files from GitHub
-
-## ⚠️ Security Disclaimer and Limitations
-
-AttackGraphX is developed for educational purposes and authorized defensive security assessments.
-
-Users must obtain permission before scanning any network or system.
-
-The current implementation restricts live scanning to supported private-network targets. Vulnerability findings and remediation recommendations are rule-based. Attack paths represent hypothetical exposures rather than confirmed successful exploits.
-
-The application is an academic prototype and is not intended for production deployment without further security validation.
-
-## 🔮 Future Enhancements
-
-- AI-powered security recommendations
-- Real-time CVE database integration
-- Advanced vulnerability detection
-- Multi-host network assessments
-- Automated threat intelligence integration
-- Role-based access control
-- Multi-factor authentication
-- Email security alerts
-- Cloud deployment
-- Advanced report analytics
-
-
-## 🎓 Academic Information
-
-- University: KLH University, Hyderabad
-- Department: Computer Science and Engineering
-- Specialization: Cyber Security and Blockchain
-- Project: AttackGraphX
-
-## ⭐ Support
-
-If you find this project useful, consider giving the repository a star.
-
----
-
-<p align="center">
-  <b>AttackGraphX — See the Risk. Secure the Path.</b>
-</p>
+Never commit data.db, environment files, session tokens, real reports or API keys. GitHub release and deployment are operator-controlled.
