@@ -1186,3 +1186,30 @@ button {
 
 /* Official AttackGraphX branding */
 .brand-symbol{width:44px;height:44px;object-fit:contain;border-radius:8px;vertical-align:middle}.logo-icon:has(.brand-symbol){background:transparent;box-shadow:none;overflow:hidden}.brand-poster{display:block;width:100%;max-width:520px;max-height:34vh;object-fit:contain;margin:20px auto 0;border-radius:14px;box-shadow:0 0 30px #536bff35}.hero-copy{min-width:0}
+
+
+/* Interactive graph and assessment finish */
+.graph-tools {margin-bottom:14px}
+.graph-legend,.graph-controls {display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-bottom:14px}
+.graph-legend span {display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#c6d6ef}
+.graph-legend i {width:12px;height:12px;display:inline-block;border-radius:3px}
+.graph-legend .route-key {height:3px;width:20px;background:#ef4444}
+.graph-controls button,.ranked-table button {font-size:12px;padding:7px 11px}
+.graph-controls button:focus-visible,.ranked-table button:focus-visible {outline:2px solid #60a5fa}
+#networkGraph {touch-action:none;cursor:grab}
+#networkGraph:active {cursor:grabbing}
+#selectedPath {overflow-wrap:anywhere;color:#e2e8f0;margin:0;font-size:13px}
+.selected-route {background:#7f1d1d!important;border-color:#ef4444!important}
+.ranked-table {overflow-x:auto}
+.ranked-table td:nth-child(2) {min-width:240px;overflow-wrap:anywhere;white-space:normal}
+.table-card {overflow-x:auto}
+.table td {overflow-wrap:anywhere}
+.coverage-summary,#threatStatus {border:1px solid #354a64;border-radius:9px;padding:12px;margin:12px 0;color:#c2d3ec}
+.remediation-item {border-left:3px solid #5184d9;background:#142136;padding:12px 15px;margin:10px 0;border-radius:5px}
+.remediation-item p {margin:5px 0;color:#e1e9f6}
+.remediation-item small {color:#a5b7d2}
+.ai-panel {border-top:1px solid #334155;margin-top:16px;padding-top:16px}
+#aiResult {white-space:pre-wrap;overflow-wrap:anywhere}
+#history a {margin:0 12px;color:#8ab9ff}
+#activityRows div {border-bottom:1px solid #26364e;padding:10px 0}
+#passwordForm button {margin-top:12px}

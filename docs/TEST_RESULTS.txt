@@ -1,0 +1,25 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_ai_disabled_and_mock (test_app.AttackGraphXTests.test_ai_disabled_and_mock) ... ok
+test_cross_site_and_logout (test_app.AttackGraphXTests.test_cross_site_and_logout) ... ok
+test_cve_parser (test_app.AttackGraphXTests.test_cve_parser) ... ok
+test_demo_graph_and_reports (test_app.AttackGraphXTests.test_demo_graph_and_reports) ... ok
+test_dns_mixed_private_public (test_app.AttackGraphXTests.test_dns_mixed_private_public) ... ok
+test_live_route_with_fixture (test_app.AttackGraphXTests.test_live_route_with_fixture) ... ok
+test_nmap_failure (test_app.AttackGraphXTests.test_nmap_failure) ... ok
+test_nmap_fixture_and_cpe (test_app.AttackGraphXTests.test_nmap_fixture_and_cpe) ... ok
+test_owner_isolation (test_app.AttackGraphXTests.test_owner_isolation) ... ok
+test_profile_and_password_change (test_app.AttackGraphXTests.test_profile_and_password_change) ... ok
+test_rate_limit (test_app.AttackGraphXTests.test_rate_limit) ... ok
+test_registration_and_login (test_app.AttackGraphXTests.test_registration_and_login) ... ok
+test_scope_rejects_public_and_ranges (test_app.AttackGraphXTests.test_scope_rejects_public_and_ranges) ... ok
+test_unauthenticated (test_app.AttackGraphXTests.test_unauthenticated) ... ok
+test_unknown_cve_is_not_zero (test_app.AttackGraphXTests.test_unknown_cve_is_not_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.860s
+
+OK
+Frontend DOM-contract smoke test passed: demo cards, tables, graph highlight, selection, zoom/reset, empty state.
+
+Local HTTP smoke test: PASS (homepage, CSS, JavaScript, original logos, OpenAPI JSON).
